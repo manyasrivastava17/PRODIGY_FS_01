@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Authentication System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form id="loginForm">
+    <header>
+      <h2>Login</h2>
+    </header>
+  <label>Email:
+    <input type="email"  name="email" placeholder=" Enter email" required><br>
+  </label>
+  <label> Password:
+    <input type="password" name="password" placeholder=" Enter password" required><br>
+  </label>
+  <input type="submit" value="Login">
+    <br>
+    <div class="login-link">
+      <p>Don't have an account?
+        <a href="register.html">Register</a>
+      </p>
+    </div>
+  </form>
+  <script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.querySelector('input[name="email"]').value;
+    const password = document.querySelector('input[name="password"]').value;
+
+    const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email,
+            password
+        })
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+    if(response.ok){
+    localStorage.setItem("isLoggedIn", "true");
+    window.location.href = "dashboard.html";
+}
+
+   
+  
+});
+</script>
+  
+</body>
+</html>

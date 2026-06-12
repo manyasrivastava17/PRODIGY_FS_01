@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Authentication System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form id="registerForm">
+   
+    <header>
+      <h2>Register</h2>
+    </header>
+    <label>Full Name:
+    <input type="text" name="FullName"  placeholder=" Enter full name" required><br>
+  </label>
+  <label>Email:
+    <input type="email"  name="email" placeholder=" Enter email" required><br>
+    </label>
+    <label> Password:
+    <input type="password" name="password" placeholder=" Enter password" required><br>
+    
+    </label>
+  <label>confirm Password:
+    <input type="password" name="confirmpassword" placeholder="confirm password" required><br>
+  </label>
+    <input type="submit" value="Register">
+    <br>
+    <div class="login-link">
+      <p>Already have an account?
+        <a href="index.html">Log In</a>
+      </p>
+    </div>
+  </form>
+  <script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.querySelector('input[name="FullName"]').value;
+    const email = document.querySelector('input[name="email"]').value;
+    const password = document.querySelector('input[name="password"]').value;
+
+    const response = await fetch("/api/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name,
+            email,
+            password
+        })
+    });
+
+    const data = await response.json();
+    alert(data.message);
+});
+</script>
+  
+</body>
+</html>
